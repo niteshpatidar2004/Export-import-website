@@ -12,9 +12,9 @@ export default function About() {
     <section className="section about" id="about">
       <div className="container about__grid">
         <div className="about__media reveal">
-          <img className="about__main" src="/images/cat-herbs.jpg" alt="Herbal powders in glass bowls" loading="lazy" />
-          <img className="about__round" src="/images/incense-stick.jpg" alt="Colourful incense sticks" loading="lazy" />
-          <img className="about__square" src="/images/cat-seeds.jpg" alt="Pumpkin seeds" loading="lazy" />
+          <img className="about__main" src="/images/about-millets.jpg" alt="Bowls of Indian millets and grains" loading="lazy" />
+          <img className="about__round" src="/images/about-incense.jpg" alt="Incense sticks, dhoop cones and holder" loading="lazy" />
+          <img className="about__square" src="/images/about-packaging.jpg" alt="Kraft paper packaging products" loading="lazy" />
         </div>
 
         <div className="about__text reveal">

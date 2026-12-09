@@ -192,7 +192,7 @@ p { margin: 0 0 1em; }
 }
 .about__main {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
-  object-position: 92% 50%; transform: scaleX(-1); /* bring the bowls into view, away from the overlays */
+  object-position: 50% 40%;
   border-radius: 22px; box-shadow: var(--shadow-lg);
 }
 .about__round, .about__square {
