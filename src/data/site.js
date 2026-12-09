@@ -26,7 +26,7 @@ export const SERVICES = [
     title: 'Import Agent',
     note: '(For Foreign Clients)',
     icon: 'globe',
-    text: 'Helping overseas businesses explore Indian products, suppliers and local business opportunities.',
+    text: 'Helping overseas businesses discover Indian market, connect with reliable suppliers, and explore business opportunities in India.',
   },
   {
     title: 'Sourcing Agent',
