@@ -7,7 +7,7 @@ export const PRODUCT_CATEGORIES = [
   {
     id: 'seeds',
     name: 'Seeds',
-    cover: '/images/cat-seeds.jpg',
+    cover: '/images/cover-seeds.jpg',
     blurb: 'Cleaned, sorted edible seeds for food processing, retail packing and health-food brands.',
     items: [
       { name: 'Chia Seeds', img: '/images/chia.jpg',
@@ -25,7 +25,7 @@ export const PRODUCT_CATEGORIES = [
   {
     id: 'millets',
     name: 'Millets',
-    cover: '/images/cat-millets.jpg',
+    cover: '/images/cover-millets.jpg',
     blurb: 'Traditional Indian grains, naturally gluten-free, for food manufacturers and ingredient markets.',
     items: [
       { name: 'Pearl Millet (Bajra)', img: '/images/bajra.jpg',
@@ -39,7 +39,7 @@ export const PRODUCT_CATEGORIES = [
   {
     id: 'herbs',
     name: 'Herbal Powders',
-    cover: '/images/cat-herbs.jpg',
+    cover: '/images/cover-herbs.jpg',
     blurb: 'Finely milled Ayurvedic herbs for nutraceutical, wellness and traditional-use products.',
     items: [
       { name: 'Ashwagandha Powder', img: '/images/ashwagandha.jpg',
@@ -55,7 +55,7 @@ export const PRODUCT_CATEGORIES = [
   {
     id: 'incense',
     name: 'Incense',
-    cover: '/images/incense-stick.jpg',
+    cover: '/images/cover-incense.jpg',
     blurb: 'Fragrance products for prayer, meditation, home and everyday use, in a range of scents.',
     items: [
       { name: 'Incense Sticks', img: '/images/incense-stick.jpg',
@@ -71,7 +71,7 @@ export const PRODUCT_CATEGORIES = [
   {
     id: 'health',
     name: 'Health & Hygiene Care',
-    cover: '/images/cotton-pads.jpg',
+    cover: '/images/cover-health.jpg',
     blurb: 'First-aid bandages and cotton products for pharmacies, retailers and personal-care brands.',
     items: [
       { name: 'Adhesive Bandages', img: '/images/bandage.jpg',
@@ -89,7 +89,7 @@ export const PRODUCT_CATEGORIES = [
   {
     id: 'packaging',
     name: 'Packaging Products',
-    cover: '/images/paper-container.jpg',
+    cover: '/images/cover-packaging.jpg',
     blurb: 'Paper-based and wooden packaging for food service, retail and take-away businesses.',
     items: [
       { name: 'Paper Bags', img: '/images/paper-bag.jpg',
