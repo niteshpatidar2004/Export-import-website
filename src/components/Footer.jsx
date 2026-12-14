@@ -1,7 +1,9 @@
+import { Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
 import { Brand } from './Header.jsx'
+import { whatsappHref } from './common.jsx'
 import { CONTACT, NAV_LINKS } from '../data/site.js'
-import { PRODUCT_CATEGORIES } from '../data/products.js'
+import { PRODUCT_CATEGORIES, categoryPath } from '../data/products.js'
 
 export function ContactCta() {
   return (
@@ -14,7 +16,7 @@ export function ContactCta() {
         </div>
         <div className="cta__actions">
           <a className="btn btn--navy" href={`mailto:${CONTACT.email}?subject=Export%20Enquiry`}>Email Your Enquiry</a>
-          <a className="btn btn--outline btn--whatsapp" href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--outline btn--whatsapp" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
             <Icon name="whatsapp" />
             Chat on WhatsApp
           </a>
@@ -37,14 +39,14 @@ export default function Footer() {
         <div>
           <h4>Quick Links</h4>
           <ul>
-            {NAV_LINKS.map(l => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
+            {NAV_LINKS.map(l => <li key={l.to}><Link to={l.to}>{l.label}</Link></li>)}
           </ul>
         </div>
 
         <div>
           <h4>Products</h4>
           <ul>
-            {PRODUCT_CATEGORIES.map(c => <li key={c.id}><a href="#products">{c.name}</a></li>)}
+            {PRODUCT_CATEGORIES.map(c => <li key={c.id}><Link to={categoryPath(c)}>{c.name}</Link></li>)}
           </ul>
         </div>
 

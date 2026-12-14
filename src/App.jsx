@@ -1,15 +1,32 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Header from './components/Header.jsx'
-import Hero from './components/Hero.jsx'
-import About from './components/About.jsx'
-import Products from './components/Products.jsx'
-import Services from './components/Services.jsx'
-import Footer, { ContactCta } from './components/Footer.jsx'
+import Footer from './components/Footer.jsx'
+import Home from './pages/Home.jsx'
+import ProductsPage from './pages/ProductsPage.jsx'
+import CategoryPage from './pages/CategoryPage.jsx'
+import ProductPage from './pages/ProductPage.jsx'
+import NotFound from './pages/NotFound.jsx'
 
-// Fade sections in as they scroll into view.
-function useReveal() {
+// On each navigation: scroll to the #section in the link, or to the top of a
+// new page, and fade sections in as they scroll into view.
+function ScrollAndReveal() {
+  const { pathname, hash, key } = useLocation()
+  const lastPath = useRef(pathname)
+
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
+    const samePage = lastPath.current === pathname
+    lastPath.current = pathname
+    const behavior = samePage ? 'smooth' : 'instant'
+    if (hash) {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (el) { el.scrollIntoView({ behavior }); return }
+    }
+    if (!samePage) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash, key])
+
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal:not(.is-visible)')
     if (!('IntersectionObserver' in window)) {
       els.forEach(el => el.classList.add('is-visible'))
       return
@@ -22,7 +39,9 @@ function useReveal() {
     )
     els.forEach(el => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [pathname])
+
+  return null
 }
 
 function BackToTop() {
@@ -33,21 +52,24 @@ function BackToTop() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   return (
-    <a href="#top" className={`to-top${show ? ' is-visible' : ''}`} aria-label="Back to top">↑</a>
+    <button type="button" className={`to-top${show ? ' is-visible' : ''}`} aria-label="Back to top"
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>↑</button>
   )
 }
 
 export default function App() {
-  useReveal()
   return (
     <>
+      <ScrollAndReveal />
       <Header />
       <main>
-        <Hero />
-        <About />
-        <Products />
-        <Services />
-        <ContactCta />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/products/:categoryId" element={<CategoryPage />} />
+          <Route path="/products/:categoryId/:slug" element={<ProductPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
       <Footer />
       <BackToTop />

@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
-import { PRODUCT_CATEGORIES } from '../data/products.js'
+import { PRODUCT_CATEGORIES, categoryPath } from '../data/products.js'
 import { VALUES } from '../data/site.js'
 
 export default function Hero() {
@@ -17,11 +18,11 @@ export default function Hero() {
             incense, hygiene care and packaging, with reliable service and timely delivery.
           </p>
           <div className="hero__actions">
-            <a href="#products" className="btn btn--gold">Explore Products</a>
+            <Link to="/products" className="btn btn--gold">Explore Products</Link>
             <a href="#contact" className="btn btn--ghost">Send an Enquiry</a>
           </div>
           <ul className="hero__chips" aria-label="Product categories">
-            {PRODUCT_CATEGORIES.map(c => <li key={c.id}>{c.name}</li>)}
+            {PRODUCT_CATEGORIES.map(c => <li key={c.id}><Link to={categoryPath(c)}>{c.name}</Link></li>)}
           </ul>
         </div>
       </section>

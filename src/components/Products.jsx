@@ -1,52 +1,52 @@
-import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
-import ProductModal from './ProductModal.jsx'
-import { PRODUCT_CATEGORIES } from '../data/products.js'
+import { PRODUCT_CATEGORIES, categoryPath, productPath } from '../data/products.js'
 
-function CategoryCard({ cat, onOpen }) {
+function CategoryCard({ cat }) {
+  const to = categoryPath(cat)
   return (
     <article className="cat reveal">
-      <button className="cat__media" onClick={() => onOpen(cat)} aria-label={`View ${cat.name} products`}>
+      <Link to={to} className="cat__media" aria-label={`View ${cat.name} products`}>
         <img src={cat.cover} alt="" loading="lazy" />
         <span className="cat__count">{cat.items.length} products</span>
-      </button>
+      </Link>
       <div className="cat__body">
-        <h3>{cat.name}</h3>
+        <h3><Link to={to}>{cat.name}</Link></h3>
         <p>{cat.blurb}</p>
         <ul className="cat__list">
           {cat.items.map(item => (
-            <li key={item.name}>
-              <img src={item.img} alt="" loading="lazy" />
-              <span>{item.name}</span>
+            <li key={item.slug}>
+              <Link to={productPath(item)}>
+                <img src={item.img} alt="" loading="lazy" />
+                <span>{item.name}</span>
+              </Link>
             </li>
           ))}
         </ul>
       </div>
-      <button className="cat__cta" onClick={() => onOpen(cat)}>
+      <Link to={to} className="cat__cta">
         View products <Icon name="arrow" />
-      </button>
+      </Link>
     </article>
   )
 }
 
 export default function Products() {
-  const [active, setActive] = useState(null)
-
   return (
     <section className="section products" id="products">
       <div className="container">
         <header className="section-head reveal">
           <p className="eyebrow">Our Product Range</p>
           <h2>What We Export</h2>
-          <p>Explore our range of products for international markets. Select a category to see every product we supply.</p>
+          <p>Explore our range of products for international markets. Select a category or product to see full details.</p>
         </header>
         <div className="cat-grid">
-          {PRODUCT_CATEGORIES.map(cat => (
-            <CategoryCard key={cat.id} cat={cat} onOpen={setActive} />
-          ))}
+          {PRODUCT_CATEGORIES.map(cat => <CategoryCard key={cat.id} cat={cat} />)}
+        </div>
+        <div className="products__all reveal">
+          <Link to="/products" className="btn btn--navy">View all products <Icon name="arrow" /></Link>
         </div>
       </div>
-      {active && <ProductModal cat={active} onClose={() => setActive(null)} />}
     </section>
   )
 }

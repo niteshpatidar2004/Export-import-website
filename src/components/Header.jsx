@@ -1,21 +1,24 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { NAV_LINKS } from '../data/site.js'
 
 export function Brand({ light = false }) {
   return (
-    <a href="#top" className={`brand${light ? ' brand--light' : ''}`} aria-label="H&A International LLP home">
+    <Link to="/" className={`brand${light ? ' brand--light' : ''}`} aria-label="H&A International LLP home">
       <span className="brand__mark">H<span>&amp;</span>A</span>
       <span className="brand__text">
         <strong>H&amp;A International LLP</strong>
         <small>Import &amp; Export</small>
       </span>
-    </a>
+    </Link>
   )
 }
 
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
+  const onProducts = pathname.startsWith('/products')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -40,11 +43,15 @@ export default function Header() {
           </button>
           <nav className={`nav${open ? ' is-open' : ''}`} id="nav">
             {NAV_LINKS.map(l => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
+              <Link key={l.to} to={l.to} onClick={() => setOpen(false)}
+                className={l.to === '/products' && onProducts ? 'is-active' : undefined}>
+                {l.label}
+              </Link>
             ))}
-            <a href="#contact" className="btn btn--gold btn--sm nav__cta" onClick={() => setOpen(false)}>
+            {/* every page has a #contact section */}
+            <Link to="#contact" className="btn btn--gold btn--sm nav__cta" onClick={() => setOpen(false)}>
               Get a Quote
-            </a>
+            </Link>
           </nav>
         </div>
       </header>

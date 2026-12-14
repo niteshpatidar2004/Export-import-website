@@ -8,12 +8,13 @@ export const CONTACT = {
   address: '209 Sule Empire, Rau, Indore - 453331, Madhya Pradesh, India',
 }
 
+// Site navigation. "/#about" opens the home page at that section.
 export const NAV_LINKS = [
-  { href: '#top', label: 'Home' },
-  { href: '#about', label: 'About Us' },
-  { href: '#products', label: 'Products' },
-  { href: '#services', label: 'What We Do' },
-  { href: '#contact', label: 'Contact' },
+  { to: '/', label: 'Home' },
+  { to: '/#about', label: 'About Us' },
+  { to: '/products', label: 'Products' },
+  { to: '/#services', label: 'What We Do' },
+  { to: '/#contact', label: 'Contact' },
 ]
 
 export const SERVICES = [
