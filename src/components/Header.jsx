@@ -5,7 +5,7 @@ import { NAV_LINKS } from '../data/site.js'
 export function Brand({ light = false }) {
   return (
     <Link to="/" className={`brand${light ? ' brand--light' : ''}`} aria-label="H&A International LLP home">
-      <span className="brand__mark">H<span>&amp;</span>A</span>
+      <img className="brand__mark" src="/images/logo.png" alt="" width="72" height="72" />
       <span className="brand__text">
         <strong>H&amp;A International LLP</strong>
         <small>Import &amp; Export</small>
